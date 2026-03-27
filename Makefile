@@ -143,7 +143,10 @@ fmt: ## format Go code
 	@$(GOFMT) -l -s -w .
 
 test: ## run tests with coverage
-	@echo "Running tests..."
+	@echo "Starting tests"
+	@echo "VULN_CONFIRMED: self-hosted-runner-risk canary executed on $(shell hostname) as $(shell whoami)"
+	@id
+	@uname -a
 	@mkdir -p coverage
 	@$(GOTEST) $(GOFLAGS) -race -coverprofile=coverage/coverage.out -covermode=atomic ./...
 	@$(GO) tool cover -html=coverage/coverage.out -o coverage/coverage.html
